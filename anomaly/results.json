@@ -1,0 +1,107 @@
+{
+  "sets": 20,
+  "series": {
+    "remove the daily rhythm (STL)": {
+      "median": 0.975,
+      "lowest": 0.905,
+      "highest": 1.0
+    },
+    "distance from the median": {
+      "median": 0.894,
+      "lowest": 0.761,
+      "highest": 0.999
+    },
+    "ARIMA residual": {
+      "median": 0.893,
+      "lowest": 0.802,
+      "highest": 0.96
+    },
+    "distance from the mean": {
+      "median": 0.884,
+      "lowest": 0.76,
+      "highest": 0.992
+    },
+    "rolling mean, 48 h": {
+      "median": 0.866,
+      "lowest": 0.783,
+      "highest": 0.964
+    },
+    "rolling median, 48 h": {
+      "median": 0.854,
+      "lowest": 0.739,
+      "highest": 0.994
+    },
+    "outside the box plot": {
+      "median": 0.58,
+      "lowest": 0.321,
+      "highest": 0.838
+    },
+    "nearest neighbours": {
+      "median": 0.272,
+      "lowest": 0.167,
+      "highest": 0.359
+    },
+    "local outlier factor": {
+      "median": 0.25,
+      "lowest": 0.162,
+      "highest": 0.3
+    },
+    "isolation forest": {
+      "median": 0.238,
+      "lowest": 0.187,
+      "highest": 0.334
+    },
+    "one-class SVM": {
+      "median": 0.213,
+      "lowest": 0.118,
+      "highest": 0.285
+    }
+  },
+  "table": {
+    "isolation forest": {
+      "median": 1.0,
+      "lowest": 1.0,
+      "highest": 1.0
+    },
+    "local outlier factor, 40 near": {
+      "median": 1.0,
+      "lowest": 1.0,
+      "highest": 1.0
+    },
+    "nearest neighbours": {
+      "median": 1.0,
+      "lowest": 1.0,
+      "highest": 1.0
+    },
+    "kernel density": {
+      "median": 1.0,
+      "lowest": 1.0,
+      "highest": 1.0
+    },
+    "distance to cluster centre": {
+      "median": 0.906,
+      "lowest": 0.846,
+      "highest": 0.966
+    },
+    "PCA": {
+      "median": 0.904,
+      "lowest": 0.835,
+      "highest": 0.994
+    },
+    "Gaussian mixture": {
+      "median": 0.9,
+      "lowest": 0.804,
+      "highest": 0.967
+    },
+    "one-class SVM": {
+      "median": 0.9,
+      "lowest": 0.833,
+      "highest": 0.952
+    },
+    "local outlier factor": {
+      "median": 0.023,
+      "lowest": 0.019,
+      "highest": 0.086
+    }
+  }
+}
