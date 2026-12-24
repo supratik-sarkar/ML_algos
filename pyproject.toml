@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "classical-ml"
+version = "0.1.0"
+description = "Classical machine-learning methods in NumPy, each checked against a standard library"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["numpy>=2.0", "scipy>=1.14"]  # all that the methods need
+
+[project.optional-dependencies]
+compare = ["scikit-learn>=1.7,<2", "statsmodels>=0.14.5", "pandas>=2.2", "matplotlib>=3.9"]
+dev = ["classical-ml[compare]", "requests>=2.31", "openpyxl>=3.1", "pytest>=8", "ruff>=0.8", "mypy>=1.13"]
+
+[project.scripts]
+classical-ml = "classical_ml.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/classical_ml"]
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["2022", "*.ipynb"]
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "NPY", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+files = ["src"]
+
+check_untyped_defs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "anomaly"]
