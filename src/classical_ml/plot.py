@@ -146,6 +146,29 @@ def kalman(ax: Axes, r: dict[str, Any], c: Theme) -> str:
     return "Kalman filter: the level behind noisy measurements"
 
 
+def uncertainty(ax: Axes, r: dict[str, Any], c: Theme) -> str:
+    bands = r["inside_band"]
+    process = bands["Gaussian process"]
+    rows = [
+        ("ridge regression", bands["ridge regression"]["own"], "a"),
+        ("Kalman filter", bands["Kalman filter"]["own"], "a"),
+        ("Gaussian process", process["own"], "a"),
+        ("  corrected with an earlier decade", process["corrected"], "b"),
+        ("  corrected after every month", process["corrected every month"], "b"),
+    ]
+    ax.axvline(95, color=c["soft"], lw=1, ls=(0, (4, 4)))
+    ax.text(94, -0.75, "promised: 95%", ha="right", va="center", color=c["soft"])
+    for y, (_, share, tone) in enumerate(rows):
+        ax.plot(100 * share, y, "o", color=c[tone], ms=10, mec=c["back"], mew=2, zorder=3)
+        ax.annotate(
+            f"{share:.0%}", (100 * share, y), (0, 9), textcoords="offset points", ha="center", color=c["ink"]
+        )
+    ax.set_yticks(range(len(rows)), [name for name, _, _ in rows])
+    ax.set(xlim=(0, 106), ylim=(len(rows) - 0.5, -1.1), xlabel="New values inside the 95% band (%)")
+    ax.grid(axis="x", color=c["grid"], lw=0.8)
+    return "Does a 95% band hold 95%?"
+
+
 FIGURES: dict[str, Callable[[Axes, dict[str, Any], Theme], str]] = {
     "linear": linear,
     "logistic": logistic,
@@ -153,6 +176,7 @@ FIGURES: dict[str, Callable[[Axes, dict[str, Any], Theme], str]] = {
     "gaussian_process": gaussian_process,
     "mixture": mixture,
     "kalman": kalman,
+    "uncertainty": uncertainty,
 }
 
 

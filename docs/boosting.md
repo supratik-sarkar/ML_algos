@@ -16,7 +16,7 @@ Sort each column once, take running sums, and every possible cut is scored in on
 
 **What a leaf says.** One Newton step for the rows in it: $\sum r_i / \sum h_i$, where $h_i$ is the curvature of the loss, $1$ for squared loss and $p_i(1-p_i)$ for logistic loss.
 
-**Result.** Digits data, 1,797 images of 8 by 8 pixels: is the digit odd? Over 5 random splits, 150 trees of depth 3 get 98.1% of the unseen images right, exactly as many as scikit-learn. Logistic regression gets 91.6%, because "odd" is not a straight cut through pixel space. scikit-learn's trees fit about 2.5 times faster.
+**Result.** Digits data, 1,797 images of 8 by 8 pixels: is the digit odd? Over 5 random splits, 150 trees of depth 3 get 98.1% of the unseen images right, exactly as many as scikit-learn. Logistic regression gets 91.6%, because "odd" is not a straight cut through pixel space. scikit-learn's trees fit about 2.6 times faster.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/boosting-dark.png">

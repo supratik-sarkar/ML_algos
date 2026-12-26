@@ -17,7 +17,7 @@
    "always the average": 77.18036207323604
   },
   "ms_formula": 0.09,
-  "ms_refitting": 37.85,
+  "ms_refitting": 37.79,
   "curve": {
    "penalty": [
     0.01,
@@ -886,7 +886,7 @@
   "optimisers": {
    "gradient steps": {
     "steps_to_one_millionth": null,
-    "ms": 143.51,
+    "ms": 149.1,
     "gaps": [
      9.445226573242195,
      3.90444873777289,
@@ -1193,7 +1193,7 @@
    },
    "with momentum": {
     "steps_to_one_millionth": 394,
-    "ms": 19.71,
+    "ms": 20.68,
     "gaps": [
      9.445226573242195,
      3.90444873777289,
@@ -1500,7 +1500,7 @@
    },
    "L-BFGS": {
     "steps_to_one_millionth": 25,
-    "ms": 1.23,
+    "ms": 1.27,
     "gaps": [
      9.445226573242195,
      1.8901273245858379,
@@ -1579,7 +1579,7 @@
    },
    "Newton": {
     "steps_to_one_millionth": 8,
-    "ms": 0.55,
+    "ms": 0.56,
     "gaps": [
      9.445226573242195,
      2.66604624509934,
@@ -1594,7 +1594,7 @@
     ]
    }
   },
-  "ms_scikit_learn": 1.86
+  "ms_scikit_learn": 1.84
  },
  "boosting": {
   "data": "digits, 1,797 images of 8 by 8 pixels: is the digit odd? (scikit-learn)",
@@ -1616,8 +1616,8 @@
     "highest": 0.9259259259259259
    }
   },
-  "ms_fit": 1091.31,
-  "ms_fit_scikit_learn": 422.95,
+  "ms_fit": 1037.81,
+  "ms_fit_scikit_learn": 393.59,
   "curve": [
    0.8800000000000001,
    0.8918518518518518,
@@ -5461,6 +5461,60 @@
     56.94667493648608,
     63.49938765814467
    ]
+  }
+ },
+ "uncertainty": {
+  "claimed": 0.95,
+  "inside_band": {
+   "ridge regression": {
+    "own": 0.9525842696629212,
+    "corrected": 0.952808988764045
+   },
+   "Gaussian process": {
+    "own": 0.36666666666666664,
+    "corrected": 0.23333333333333334,
+    "stretch": 0.7767899146450367,
+    "corrected every month": 0.9416666666666667,
+    "average_stretch_every_month": 2.0714285714285765
+   },
+   "Kalman filter": {
+    "own": 1.0,
+    "corrected": 1.0
+   }
+  },
+  "probabilities": {
+   "logistic regression": {
+    "own": {
+     "calibration_error": 0.027908794711997274,
+     "brier": 0.02167440378894999
+    },
+    "two numbers (Platt)": {
+     "calibration_error": 0.031914619452260554,
+     "brier": 0.02381246971447767
+    },
+    "steps (isotonic)": {
+     "calibration_error": 0.02993184386884421,
+     "brier": 0.02888064924385723
+    }
+   },
+   "boosted trees": {
+    "own": {
+     "calibration_error": 0.01684825082695603,
+     "brier": 0.023348636254554626
+    },
+    "two numbers (Platt)": {
+     "calibration_error": 0.016108425877457366,
+     "brier": 0.023674826262427347
+    },
+    "steps (isotonic)": {
+     "calibration_error": 0.016229794579392894,
+     "brier": 0.025623226905478663
+    }
+   }
+  },
+  "mixture": {
+   "says": 0.9831981846109786,
+   "is_right": 0.9719101123595506
   }
  }
 }
