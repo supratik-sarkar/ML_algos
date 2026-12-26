@@ -78,6 +78,11 @@ class GaussianMixture:
     def predict(self, x: Array) -> NDArray[np.intp]:
         return self._log_joint(x).argmax(1)
 
+    def predict_proba(self, x: Array) -> Array:
+        """How much each group is believed to have made each row."""
+        joint = self._log_joint(x)
+        return np.exp(joint - logsumexp(joint, axis=1, keepdims=True))
+
     def bic(self, x: Array) -> float:
         """Fit plus a price for every free number. Lower is better."""
         d = x.shape[1]
